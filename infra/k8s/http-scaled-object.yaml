@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nimble-cannon-ad479bc158-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-a1893f-coll-5520a1a4ff1d4307bb56bf092140291e/ # e.g. /infallible-naveen-... nimble-cannon-ad479bc158/
+  scaleTargetRef:
+    name: nimble-cannon-ad479bc158-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nimble-cannon-ad479bc158-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
